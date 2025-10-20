@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown</title>
+
+<!-- Optional: Load fun Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Playfair+Display&family=Roboto:wght@400;700&family=Press+Start+2P&family=Courier+Prime&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #222, #000);
+    color: #fff;
+    font-size: 4em;
+    transition: font-family 0.6s ease;
+  }
+  #timer {
+    text-align: center;
+    text-shadow: 0 0 10px #0ff;
+  }
+</style>
+</head>
+<body>
+  <div id="timer">--:--:--</div>
+
+<script>
+  // === CONFIG ===
+  const deadline = new Date("2025-12-31T00:00:00Z"); // Set your target
+  const fonts = [
+    "'Orbitron', sans-serif",
+    "'Playfair Display', serif",
+    "'Roboto', sans-serif",
+    "'Courier Prime', monospace",
+    "'Press Start 2P', cursive"
+  ];
+
+  const timer = document.getElementById("timer");
+  let lastMinute = null;
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = deadline - now;
+
+    if (diff <= 0) {
+      timer.textContent = "00:00:00";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    timer.textContent = `${String(days).padStart(2, "0")}d:${String(hours).padStart(2, "0")}h:${String(minutes).padStart(2, "0")}m`;
+
+    // Only change font when minute changes
+    if (minutes !== lastMinute) {
+      const randomFont = fonts[Math.floor(Math.random() * fonts.length)];
+      timer.style.fontFamily = randomFont;
+      lastMinute = minutes;
+    }
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000 * 10); // Update every 10s (check for minute change)
+</script>
+</body>
+</html>
